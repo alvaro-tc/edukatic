@@ -78,7 +78,13 @@ const CourseDetails = () => {
 
 	useEffect(() => {
 		if (userData && courseData) {
-			setIsAlreadyEnrolled(userData.enrolledCourses.includes(courseData._id));
+			if (Array.isArray(userData.enrolledCourses)) {
+				setIsAlreadyEnrolled(userData.enrolledCourses.includes(courseData._id));
+			} else {
+				setIsAlreadyEnrolled(false);
+			}
+		} else {
+			setIsAlreadyEnrolled(false);
 		}
 	}, [userData, courseData]);
 
@@ -133,7 +139,7 @@ const CourseDetails = () => {
 					<p className="text-sm">
 						Course by{" "}
 						<span className="text-blue-600 underline">
-							{courseData.educator.name}
+							{courseData.educator ? courseData.educator.name : 'Unknown Educator'}
 						</span>
 					</p>
 
@@ -318,9 +324,9 @@ const CourseDetails = () => {
 							{isAlreadyEnrolled
 								? <p className="md:mt-6 mt-4 w-full py-3 rounded text-center  bg-blue-600 text-white font-medium"> Already Enrolled </p>
 								: courseData.coursePrice -
-										(courseData.discount * courseData.coursePrice) / 100 ===
+									(courseData.discount * courseData.coursePrice) / 100 ===
 								  0.00
-								? <p className="md:mt-6 mt-4 w-full py-3 rounded text-center  bg-blue-600 text-white font-medium"> Free </p>
+								? <button onClick={enrollCourse} className="md:mt-6 mt-4 w-full py-3 rounded text-center  bg-blue-600 text-white font-medium"> Enroll (Free)</button>
 								: <button onClick={enrollCourse} className="md:mt-6 mt-4 w-full py-3 rounded text-center  bg-blue-600 text-white font-medium"> Enroll Now</button>}
 						</div>
 

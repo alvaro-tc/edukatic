@@ -15,7 +15,7 @@ export const AppContextProvider = (props)=>{
     const navigate = useNavigate();
 
     const {getToken} = useAuth();
-    const {user} = useUser()
+    const {user, isLoaded, isSignedIn} = useUser()
 
     const [allCourses, setAllCourses] = useState([])
     const [isEducator, setIsEducator] = useState(false)
@@ -42,23 +42,61 @@ export const AppContextProvider = (props)=>{
     // fetch user data
     const fetchUserData = async ()=>{
 
-        if(user.publicMetadata.role === 'educator'){
-            setIsEducator(true);
-        }
-
         try {
-            const token = await getToken();
+            console.debug('fetchUserData: clerk user object:', user);
+            if(user && user.publicMetadata && user.publicMetadata.role === 'educator'){
+                setIsEducator(true);
+            }
 
-            const {data} = await axios.get(backendUrl + '/api/user/data' , {headers: {Authorization: `Bearer ${token}`}})
-        
-            if(data.success){
+            if(!user){
+                // Clerk user not ready yet
+                console.warn('fetchUserData: no Clerk user present yet');
+                return;
+            }
+
+            // try to get token with retries because after OAuth signup token may not be instantly available
+            const getTokenWithRetry = async (retries = 5, delayMs = 500) => {
+                for(let i=0;i<retries;i++){
+                    try{
+                        const t = await getToken();
+                        if(t) return t;
+                    }catch(e){
+                        // swallow and retry
+                    }
+                    await new Promise(r => setTimeout(r, delayMs));
+                }
+                return null;
+            }
+
+            const token = await getTokenWithRetry(6, 700);
+            if(!token){
+                console.error('fetchUserData: getToken returned empty token');
+                toast.error('Authentication token not available. Try logging in again.');
+                return;
+            }
+
+            console.debug('fetchUserData: token acquired, calling /api/user/sync');
+            const syncResp = await axios.post(backendUrl + '/api/user/sync', {}, { headers: { Authorization: `Bearer ${token}` } });
+            console.debug('fetchUserData: /api/user/sync response:', syncResp.data);
+
+            const resp = await axios.get(backendUrl + '/api/user/data' , {headers: {Authorization: `Bearer ${token}`}})
+            console.debug('fetchUserData: /api/user/data response:', resp.data);
+
+            const data = resp.data;
+            if(data && data.success){
                 setUserData(data.user)
             }else{
-                toast.error(data.message)
+                setUserData(null);
+                const msg = data?.message || 'Failed to fetch user data';
+                toast.error(msg);
+                console.warn('fetchUserData: backend returned no user:', data);
             }
 
         } catch (error) {
-            toast.error(error.message)
+            setUserData(null);
+            // give more context in the error message
+            console.error('fetchUserData error:', error.response?.data || error.message || error);
+            toast.error(error.response?.data?.message || error.message || 'Error fetching user data');
         }
     }
 
@@ -160,13 +198,14 @@ export const AppContextProvider = (props)=>{
         
     // }
 
+    // When Clerk has loaded and user is signed in, fetch backend user data.
+    // Some OAuth flows (Google) may require a short delay before token/session is fully available.
     useEffect(()=>{
-        if(user){
+        if(isLoaded && isSignedIn){
             fetchUserData()
-            // logToken()
             fetchUserEnrolledCourses()
         }
-    },[user])
+    },[isLoaded, isSignedIn])
 
     const value = {
         currency,allCourses, navigate, isEducator, setIsEducator,

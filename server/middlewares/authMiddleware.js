@@ -5,12 +5,20 @@ import { clerkClient } from "@clerk/express";
 export const protectEducator = async(req,res, next) => {
     try {
         const userId = req.auth.userId
+        if(!userId){
+            return res.json({success: false, message: 'Unauthorized: no userId in request'})
+        }
         const response = await clerkClient.users.getUser(userId)
 
-        if(response.publicMetadata.role !== 'educator'){
-            res.json({success: false, message:"Unauthorized Access!"})
+        if(!response){
+            return res.json({success: false, message: 'Unauthorized: user not found'})
         }
-        next()
+
+        if(response.publicMetadata.role !== 'educator'){
+            return res.json({success: false, message:"Unauthorized Access!"})
+        }
+
+        return next()
 
     } catch (error) {
         res.json({success: false, message:error.message})

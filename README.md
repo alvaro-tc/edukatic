@@ -5,33 +5,33 @@
 
 </div>
 
-# Edemy LMS 🎓 - A Modern Learning Management System
+# edukatic - Sistema de Gestión de Aprendizaje (LMS) 🎓
 
 
-Edemy LMS is a full-stack learning management system (LMS) that provides educators and students with a seamless e-learning experience. Built using modern web technologies, it includes user authentication, course management, video streaming, and progress tracking.
+`edukatic` es un proyecto LMS (Sistema de Gestión de Aprendizaje) de pila completa que ofrece a educadores y estudiantes una experiencia de e-learning fluida. Construido con tecnologías web modernas, incluye autenticación de usuarios, gestión de cursos, streaming de video y seguimiento de progreso.
 
 ## 🚀 Tech Stack
 
 ### Frontend:
-- **React** (via Vite) ⚡
-- **React Router DOM** for navigation
-- **React Toastify** for notifications
-- **Framer Motion** for animations
-- **Quill** for rich text editing
-- **Axios** for API requests
-- **RC Progress** for progress tracking
-- **React YouTube** for video embedding
-- **Clerk Authentication** for user management
+- **React** (con Vite) ⚡
+- **React Router DOM** para la navegación
+- **React Toastify** para notificaciones
+- **Framer Motion** para animaciones
+- **Quill** para edición de texto enriquecido
+- **Axios** para peticiones a la API
+- **RC Progress** para seguimiento de progreso
+- **React YouTube** para incrustar videos
+- **Clerk Authentication** para gestión de usuarios
 
 ### Backend:
-- **Node.js** & **Express.js** 🚀
-- **MongoDB** & **Mongoose** for database
-- **Cloudinary** for media storage
-- **Multer** for file uploads
-- **Stripe** for payment processing
-- **Cors** for cross-origin requests
-- **Dotenv** for environment variables
-- **Nodemon** for development
+- **Node.js** y **Express.js** 🚀
+- **MongoDB** y **Mongoose** para la base de datos
+- **Cloudinary** para almacenamiento de medios
+- **Multer** para subida de archivos
+- **Stripe** para procesamiento de pagos
+- **Cors** para peticiones cross-origin
+- **Dotenv** para variables de entorno
+- **Nodemon** para desarrollo
 
 ---
 
@@ -107,15 +107,15 @@ Edemy LMS is a full-stack learning management system (LMS) that provides educato
 
 ---
 
-## 🌟 Features
+## 🌟 Funcionalidades
 
-✅ **User Authentication** (Signup, Login, Clerk Integration)  
-✅ **Course Management** (Add, Edit, Delete, Enroll)  
-✅ **Video Streaming** (Embedded YouTube player)  
-✅ **Progress Tracking** (Course Completion)  
-✅ **Educator Dashboard** (Monitor students)  
-✅ **Secure Payments** (Stripe integration)  
-✅ **Responsive Design** (Mobile-friendly UI)  
+✅ **Autenticación de usuarios** (Registro, Inicio de sesión, integración con Clerk)  
+✅ **Gestión de cursos** (Agregar, Editar, Eliminar, Inscripciones)  
+✅ **Reproducción de video** (Reproductor YouTube incrustado)  
+✅ **Seguimiento de progreso** (Finalización de cursos)  
+✅ **Panel de educador** (Monitoreo de estudiantes)  
+✅ **Pagos seguros** (Integración con Stripe)  
+✅ **Diseño responsive** (Interfaz móvil amigable)  
 
 ---
 
@@ -140,32 +140,32 @@ Edemy LMS is a full-stack learning management system (LMS) that provides educato
 
 
 
-## ⚡ Installation & Setup
+## ⚡ Instalación y configuración
 
-### 1️⃣ Clone the Repository
-```bash
+### 1️⃣ Clona el repositorio
+```powershell
 git clone https://github.com/Gyanthakur/Edemy-LMS.git
 cd edemy-lms
 ```
 
-### 2️⃣ Install Dependencies
+### 2️⃣ Instala dependencias
 
 #### Frontend:
-```bash
+```powershell
 cd client
 npm install
 npm run dev
 ```
 
 #### Backend:
-```bash
+```powershell
 cd server
 npm install
 npm start
 ```
 
-### 3️⃣ Setup Environment Variables
-Create a `.env` file in both `client/` and `server/` directories and add required credentials (MongoDB, Cloudinary, Clerk, Stripe, etc.).
+### 3️⃣ Configura las variables de entorno
+Crea un archivo `.env` en los directorios `client/` y `server/` y añade las credenciales necesarias (MongoDB, Cloudinary, Clerk, Stripe, etc.).
 
 ---
 
@@ -187,25 +187,25 @@ vercel --prod
 
 ---
 
-## 🔐 License
-This project is licensed under the [MIT License](LICENSE).
+## 🔐 Licencia
+Este proyecto está licenciado bajo la [MIT License](LICENSE).
 
 ---
 
-## 🎯 Contributors
+## 🎯 Contribuidores
 
-👤 **Gyan Pratap Singh** – *Developer & Maintainer*  
-📧 Contact: [gps.96169@gmail.com](mailto:gps.96169@gmail.com)  
+👤 **Gyan Pratap Singh** – *Desarrollador & Mantenedor*  
+📧 Contacto: [gps.96169@gmail.com](mailto:gps.96169@gmail.com)  
 🔗 GitHub: [@gyanthakur](https://github.com/Gyanthakur)  
 
 
-## 🌐 Connect with Us
+## 🌐 Contáctanos
 
-Contact Us:  📲<a href="https://wa.me/918957818597?text=Hey%20%F0%9F%91%8B%2C%20how%20can%20I%20help%20you%3F">
+Contáctanos:  📲<a href="https://wa.me/918957818597?text=Hey%20%F0%9F%91%8B%2C%20how%20can%20I%20help%20you%3F">
     <img src="https://img.shields.io/badge/WhatsApp-Click%20Me-25D366?style=for-the-badge&logo=whatsapp" alt="WhatsApp" />
   </a>
 
-- **Name**: Gyan Pratap Singh
+- **Nombre**: Gyan Pratap Singh
 - **Email**: [gps.96169@gmail.com](mailto:gps.96169@gmail.com)
 - **GitHub**: [Gyanthakur](https://github.com/Gyanthakur)
 - **Portfolio**: [Gyan's Portfolio](https://gyan-pratap-singh.vercel.app/)
@@ -214,15 +214,18 @@ Contact Us:  📲<a href="https://wa.me/918957818597?text=Hey%20%F0%9F%91%8B%2C%
 
 
 
-## Thank you for checking out the **Edemy LMS** project! Happy coding! 😊
+## Gracias
+
+Gracias por revisar el proyecto **edukatic**. ¡Feliz programación! 😊
 
 ---
-## ⭐ Support
-Give a ⭐ if you like this project!
+## ⭐ Apoyo
+
+Si te gusta este proyecto, deja una ⭐ en GitHub.
 
 ---
-Made with ❤️ by Gyan Pratap Singh
+Hecho con ❤️ por Gyan Pratap Singh
 
-### ⭐ Show Some Love!
+### ⭐ ¡Muestra algo de amor!
 
-If you like this project, don't forget to leave a **⭐ Star** on GitHub! 🚀
+Si te gusta este proyecto, no olvides dejar una **⭐ Star** en GitHub. 🚀

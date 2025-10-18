@@ -22,17 +22,19 @@ const Player = () => {
 
 
   const getCourseData = () =>{
-    enrolledCourses.map((course)=>{
-      if(course._id === courseId)
-      {
-        setCourseData(course)
-		course.courseRatings.map((item)=>{
-			if(item.userId === userData._id){
-			setInitialRating(item.rating)
+		enrolledCourses.forEach((course)=>{
+			if(course._id === courseId)
+			{
+				setCourseData(course)
+				if(Array.isArray(course.courseRatings) && userData && userData._id){
+					course.courseRatings.forEach((item)=>{
+						if(item.userId === userData._id){
+							setInitialRating(item.rating)
+						}
+					})
+				}
 			}
 		})
-      }
-    })
   }
 
   const toggleSection = (index) => {
@@ -40,9 +42,9 @@ const Player = () => {
 	};
 
   useEffect(()=>{
-	if(enrolledCourses.length > 0){
-		getCourseData()
-	}
+		if(Array.isArray(enrolledCourses) && enrolledCourses.length > 0){
+				getCourseData()
+		}
   },[enrolledCourses])
 
   const markLectureAsCompleted = async (lectureId) => {
@@ -147,16 +149,16 @@ const Player = () => {
 								>
 									<ul className="list-disc md:pl-10 pl-4 pr-4 py-2 text-gray-600 border-t border-gray-300">
 										{chapter.chapterContent.map((lecture, i) => (
-											<li key={i} className="flex items-start gap-2 py-1">
-												<img onClick={() =>
-																	setPlayerData({
-                                    ...lecture, chapter: index + 1, lecture: i+1
-                                  })}
+																		<li key={i} className="flex items-start gap-2 py-1">
+																												<img onClick={() =>
+																																						setPlayerData({
+																						...lecture, chapter: index + 1, lecture: i+1
+																					})}
 
-													className="w-4 h-4 mt-1 cursor-pointer"
-													src={progressData && progressData.lectureCompleted.includes(lecture.lectureId) ? assets.blue_tick_icon : assets.play_icon}
-													alt="play_icon"
-												/>
+																														className="w-4 h-4 mt-1 cursor-pointer"
+																														src={(progressData && Array.isArray(progressData.lectureCompleted) && progressData.lectureCompleted.includes(lecture.lectureId)) ? assets.blue_tick_icon : assets.play_icon}
+																														alt="play_icon"
+																												/>
 												<div className="flex items-center justify-between w-full text-gray-800 text-xs md:text-default">
 													<p>{lecture.lectureTitle}</p>
 													<div className="flex gap-2">
